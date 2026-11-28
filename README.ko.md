@@ -6,14 +6,14 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · **한국어** · [Français](README.fr.md)
 
-![release](https://img.shields.io/badge/release-5.8.0-blue?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey?style=flat-square) ![skill](https://img.shields.io/badge/skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Kiro%20%C2%B7%20Antigravity%20%C2%B7%20DeepSeek%20Harness-informational?style=flat-square) ![engine](https://img.shields.io/badge/engine-Einzbern-9cf?style=flat-square)
+![release](https://img.shields.io/badge/release-5.9.0-blue?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey?style=flat-square) ![skill](https://img.shields.io/badge/skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Kiro%20%C2%B7%20Antigravity%20%C2%B7%20DeepSeek%20Harness-informational?style=flat-square) ![engine](https://img.shields.io/badge/engine-Einzbern-9cf?style=flat-square)
 
 [하는 일은 세 가지](#하는-일은-세-가지) · [설치](#설치) · [설치한 뒤](#설치한-뒤) · [사용량을 줄이는 방법](#사용량을-줄이는-방법) · [버전](#버전) · [안에 있는 것](#안에-있는-것)
 
 </div>
 
 > [!TIP]
-> 아래 `v5.8.0` 고정 태그로 설치하거나 `npx skills add tpmoonchefryan/mana-orchestrate`로 기본 브랜치를 추적한 다음, 프로젝트에서 호스트에게 "Einzbern을 설치해 줘"라고 말한다.
+> 아래 `v5.9.0` 고정 태그로 설치하거나 `npx skills add tpmoonchefryan/mana-orchestrate`로 기본 브랜치를 추적한 다음, 프로젝트에서 호스트에게 "Einzbern을 설치해 줘"라고 말한다.
 
 ---
 
@@ -29,10 +29,10 @@ Einzbern(아인츠베른)을 Claude Code, Codex, Kiro, Antigravity, DeepSeek Har
 
 ## 설치
 
-릴리스 태그 `v5.8.0`에 고정하는 권장 설치:
+릴리스 태그 `v5.9.0`에 고정하는 권장 설치:
 
 ```sh
-git clone --branch v5.8.0 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
+git clone --branch v5.9.0 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
 npx skills add ./mana-orchestrate
 ```
 
@@ -75,7 +75,7 @@ Atelier에서 Storybook 읽기를 실행하면 브라우저가 사용자가 설�
    node $launcher commands
    ```
 
-   두 명령이 모두 종료 코드 `0`으로 `ENGINE_LIST_READY`(`current.version` = `5.8.0`)와 `CLI_CATALOG_READY`를 반환하면 장치 엔진 설치가 성공한 것이다.
+   두 명령이 모두 종료 코드 `0`으로 `ENGINE_LIST_READY`(`current.version` = `5.9.0`)와 `CLI_CATALOG_READY`를 반환하면 장치 엔진 설치가 성공한 것이다.
 
 2. **호스트 준비 완료(프로젝트 진단 및 호스트별 관측):** 프로젝트 설치 또는 복원 뒤 `node "$EINZBERN_LAUNCHER" doctor --project .`(PowerShell: `node $launcher doctor --project .`)을 실행한다. Codex 네이티브 파견에는 5분 이내에 소속 App Server에서 수집한 `--codex-admission codex-admission.json`을 별도로 전달해 `ok=true`와 `hooks-present.detail.codexGuard.ready=true`를 확인해야 하며, 관측이 없거나 만료된 경우 엔진 설치 실패가 아니라 Codex 호스트 미준비로 구분한다.
 
@@ -199,7 +199,7 @@ CC 대화 4개의 수치는 각각 약 **2.9%, 3.0%, 2.4%, 11.1%**이며 3.8%는
 
 ## 버전
 
-Einzbern과 같은 버전 번호, 같은 릴리스. 현재 5.8.0. 이 README와 SKILL.md의 내비게이션 표는 Einzbern 릴리스 때 생성된다. 이 저장소에서는 문서를 손으로 고치지 않는다.
+Einzbern과 같은 버전 번호, 같은 릴리스. 현재 5.9.0. 이 README와 SKILL.md의 내비게이션 표는 Einzbern 릴리스 때 생성된다. 이 저장소에서는 문서를 손으로 고치지 않는다.
 
 ## 안에 있는 것
 
