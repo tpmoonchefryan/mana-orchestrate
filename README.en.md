@@ -77,7 +77,7 @@ When you choose to read Storybook in Atelier, your browser requests Storybook me
 
    Both commands exiting `0` with `ENGINE_LIST_READY` (`current.version` = `5.8.0`) and `CLI_CATALOG_READY` confirms the device engine installed.
 
-2. **Host ready (project doctor and host-specific observation):** After project setup or restore, run `node "$EINZBERN_LAUNCHER" doctor --project .` (PowerShell: `node $launcher doctor --project .`). For Codex native peer dispatch, separately supply a fresh (within 5 minutes) `--codex-admission codex-admission.json` observation from the owning App Server and require `ok=true` and `hooks-present.detail.codexGuard.ready=true`; a missing or stale observation means the Codex host is not ready, not that the engine install failed.
+2. **Host ready (project doctor and host-specific observation):** After project setup or restore, run `node "$EINZBERN_LAUNCHER" doctor --project .` (PowerShell: `node $launcher doctor --project .`). Only when recovering an existing in-flight Codex peer receipt, separately supply a fresh (within 5 minutes) `--codex-admission codex-admission.json` observation from the owning App Server and require `ok=true` and `hooks-present.detail.codexGuard.ready=true`; a missing or stale observation means that peer recovery is not ready, not that the engine install failed.
 
 ### Host support tiers
 
@@ -86,7 +86,7 @@ Discovering a host directory and writing config files does **not** prove that na
 | Host | Config & skill wiring | Readiness boundary |
 | :--- | :--- | :--- |
 | **Claude Code** | `setup` writes native hooks and `~/.claude/skills` copy; keeps single-conversation native path. | Verify live hook execution with `doctor` and `log/hook.ndjson`. |
-| **Codex** | `setup` writes hooks and `~/.agents/skills` copy; supports dual-conversation coordination workflow. | Local file checks do not prove native admission; peer dispatch requires a live `--codex-admission` observation from the owning App Server. |
+| **Codex** | `setup` writes hooks and `~/.agents/skills` copy; supports one user-confirmed Economy implementation root bound to a project and work scope. | Check runtime readiness in the active Codex session. Recovery of existing in-flight peer receipts additionally requires a live `--codex-admission` observation from the owning App Server. |
 | **DeepSeek Harness** | `~/.agents/skills` copy; pre-prompt recall runs via the `dsh-mana-orchestrate` plugin inside DSH (`setup` does not edit DSH profiles). | `doctor` inspects profiles read-only; plugin installation and launcher path are configured in DSH. |
 | **Kiro (CLI / IDE)** | Selected only when an existing global or project Kiro config directory is present; `setup` manages standalone Hooks and Skill copy without installing Kiro. | Config or CLI presence does not prove an IDE hook ran or CLI dispatch is ready. |
 | **Antigravity** | Selected only when an existing Antigravity config directory or project `.agents/hooks.json` is present; `setup` manages the `"einzbern"` hook group and global Skill copy without installing Antigravity. | Writing the hook group does not prove native hook execution or swarm dispatch readiness. |
@@ -97,28 +97,28 @@ You work as usual. Before every prompt, the host hands it to the engine for one 
 
 ## How we reduce your usage
 
-> **The Codex-specific workflow is available.** Codex Desktop uses separate main-tier decision and economy-tier coordination conversations. Other hosts retain their native paths. The cost figures below were calculated from historical samples on 2026-10-31; they are comparisons under stated estimation assumptions, not a promise of fixed quota savings.
+> **Codex new-work guidance:** Any conversation may decompose a task. Start implementation only after the user confirms creating one Economy root bound to the original project and work scope. That root alone dispatches, waits, resumes after interruptions, processes terminal worker results and advances to independent INIT acceptance. It uses the current device Economy configuration and may dispatch one bounded Main child only for a genuine technical decision. No persistent Main/Economy pair or keepalive is required. The Codex cost figures below describe a historical sample calculated on 2026-10-31; they are comparisons under stated assumptions, not a promise of fixed quota savings.
 
 Long-running tasks consume resources beyond writing code. Dispatch, continuation after a wait, state recovery, log reads and receiving subagent results can all make the model process context repeatedly. Einzbern and Mana Orchestrate control these costs through task allocation, batch boundaries and context scope.
 
-- **Choose a model category for the task.** Planning, complex judgment and independent acceptance start in the main category; bounded execution and routine coordination use the configured economy category. The host policy selects the actual model and reasoning effort, without a fixed model binding.
+- **Use the configured category for each role.** The Economy root handles implementation and routine coordination using the current device configuration. A Main child is reserved for a genuine technical decision; independent INIT acceptance remains separate. The host policy and readback determine the actual model and reasoning effort, without a fixed model binding.
 - **Work toward a whole-batch goal.** After decomposition, group work by dependency. Workers complete their assigned tasks; acceptance and issue handling take place together at the end of the batch, reducing repeated completion, dispatch and acceptance exchanges for individual items.
-- **Read only what is needed.** Issues and evidence stay in the batch records. The main conversation receives the results and evidence locations needed for decisions; large files, logs and plans are read as excerpts.
-- **Include every role in the cost.** Count the main conversation, economy coordination conversations and workers together, including failures, retries and reporting. A reduction in main-conversation usage must be assessed against total workflow usage.
+- **Read only what is needed.** Issues and evidence stay in the batch records. The Economy root uses the results and evidence locations needed to continue; large files, logs and plans are read as excerpts.
+- **Include every role in the cost.** Count the Economy root, workers, any bounded Main child and the independent INIT acceptance together, including failures, retries and reporting.
 
 ### Different hosts use different coordination paths
 
 | Host | Approach | Optimization focus and evidence |
 | :--- | :--- | :--- |
-| **Codex Desktop: dedicated two-conversation workflow** | An independent main-tier decision conversation hands over a whole-batch goal. An independent economy-tier coordinator dispatches worker subagents, waits for and receives their results, then reports to the main conversation once at batch end. | Historical runs show a substantial cost impact when frequent coordination remains in a long main-tier conversation. Assigning this work to the economy category controls how often the main conversation is invoked. |
+| **Codex Desktop: one Economy implementation root** | After user confirmation, one root is bound to the original project and work scope. It dispatches workers, waits, resumes after interruptions, processes terminal results and advances to independent INIT acceptance. It may dispatch one bounded Main child only for a genuine technical decision. | Resolve Economy from the current device configuration and use host readback for the effective selection. Historical two-conversation measurements describe past usage; they do not make a persistent pair or keepalive a requirement for new work. |
 | **Claude Code: native path retained** | One main conversation coordinates worker subagents using the host's background execution and completion notifications. | Native notifications return results. Further optimization focuses on model categories, scheduled wakeups, returned content and acceptance cadence. Current samples do not establish a general need for a separate coordination conversation. |
 | **DeepSeek Harness: native path retained** | One main conversation uses runtime-managed subagents; the Mana Orchestrate plugin provides memory integration and bridge deduplication. | The runtime handles completion notifications and resource cleanup. Historical logs already show multiple returns coalesced into one main-conversation response. Further optimization depends on actual models and the share of coordination costs. |
 
-Codex uses two conversations by default. The economy coordinator receives worker results directly. Set the device setting `execution.codexDualConversation` to `false` for Main to coordinate its own native workers and read their results. The `execution.codexAllowNonCoordinatorPolling` control appears only while dual-conversation mode is on and defaults to off. The corresponding workers handle implementation, integration and independent acceptance. The main and economy model categories are required. The flagship category is optional.
+For new Codex work, any conversation may decompose the request, but implementation starts only after the user confirms creating one visible Economy root in the original project, bound to the project and work scope, reusing the accepted request. The root reads the current device Economy configuration and host readback; it alone dispatches, waits, resumes after interruptions, processes terminal worker results and advances to independent INIT acceptance. It may dispatch one bounded Main child only when a genuine technical decision requires it. Do not require persistent Main and Economy conversations or keepalive for new work. The Codex peer admission and receipt commands described above apply only when recovering existing in-flight peer receipts.
 
 The model performs this orchestration through host-supported tools. The engine records batches and receipts; it does not create conversations, dispatch work or send messages on its own.
 
-Codex itself also supports subagents, waiting and result aggregation. The dedicated workflow addresses observed coordination costs. Retaining native paths for CC and DSH does not mean they have no context callbacks or will never need optimization. See the [Codex subagent documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents), [Claude Code background subagent documentation](https://code.claude.com/docs/en/sub-agents#run-subagents-in-foreground-or-background) and [DSH native delegation documentation](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/tool-subagent/README.md).
+Codex itself also supports subagents, waiting and result aggregation. The historical measurements below describe costs observed in a separate-conversation run; they do not establish a need for persistent Codex conversations. Other hosts retain their native paths. See the [Codex subagent documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents), [Claude Code background subagent documentation](https://code.claude.com/docs/en/sub-agents#run-subagents-in-foreground-or-background) and [DSH native delegation documentation](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/tool-subagent/README.md).
 
 ### A Codex case: three approaches estimated on the same usage over 29.3 hours
 
@@ -126,11 +126,11 @@ One design-system development record covers **29.3 hours, 81 conversations and 7
 
 | Approach | Standard reference credits | Main-tier coordination = 100% | Nature of the data |
 | :--- | ---: | ---: | :--- |
-| **Main-tier decisions + economy coordination + workers assigned by category** | **2,610.58** | **49.3%** | Observed requests and usage, priced at the actual model rate of each response |
+| **Historical two-conversation sample: Main-tier decisions + Economy coordination + workers assigned by category** | **2,610.58** | **49.3%** | Observed requests and usage, priced at the actual model rate of each response |
 | Main tier handles all coordination and waiting; workers remain unchanged | About 5,300.52 | 100% | Same requests, tokens and cache composition; economy coordination is repriced at the main-tier model rate |
 | No subagents; the main conversation performs all work | About 5,116.83 | 96.5% | Identifiable agent-only communication is removed; retained work is repriced at the main-tier model rate |
 
-Under these assumptions, the two-conversation approach costs about **50.7%** less than main-tier coordination and **49.0%** less than main-only execution. Workers account for **80.5%** of cumulative reference cost, main-tier decisions for **10.8%**, and economy coordination for **8.7%**.
+Under these assumptions, the historical two-conversation sample costs about **50.7%** less than main-tier coordination and **49.0%** less than main-only execution. This comparison describes that sample, not the required shape of new Codex work. Workers account for **80.5%** of cumulative reference cost, main-tier decisions for **10.8%**, and economy coordination for **8.7%**.
 
 The main-tier comparison model is GPT-6.1 Sol. The observed records also include GPT-6 Luna and a small amount of GPT-6.1 Terra usage. These names are measurement conditions for this case, not fixed product bindings. Rates are referenced from [OpenAI's official pricing](https://learn.chatgpt.com/docs/pricing).
 
@@ -149,9 +149,9 @@ Counting only dispatch and wait tools misses the processing that follows result 
 
 DSH's 112 completion notifications alone correspond to **61** first receiving responses, demonstrating that the existing path already coalesces returns. Separate result relays also trigger responses, bringing the combined count to 120.
 
-Codex's economy layer still receives individual returns; the main conversation receives batch-end reports. Requests and costs from both layers are included. Tasks, durations and models differ across the table, so subtracting counts or input volumes cannot establish savings across hosts. Cumulative input also includes repeated cache reads.
+In this historical sample, Codex's economy layer receives individual returns and the main conversation receives batch-end reports. Requests and costs from both layers are included. Tasks, durations and models differ across the table, so subtracting counts or input volumes cannot establish savings across hosts. Cumulative input also includes repeated cache reads.
 
-### Why not extend Codex's two-conversation arrangement to CC and DSH for now?
+### Historical cost estimate for a separate-conversation workflow
 
 Adding post-return processing to each host's historical usage, then repricing selected work at economy-model rates, estimates the cost opportunity worth further testing. CC is compared with **Haiku 5.5**, and DSH with official **Flash 4.1-1017**. No additional model runs were started.
 
@@ -165,7 +165,7 @@ The broader estimate runs from a return event to the next new dispatch, the end 
 
 The four CC conversations individually yield about **2.9%, 3.0%, 2.4% and 11.1%**; 3.8% is their weighted aggregate. In two more recent DSH samples with Claude main conversations, repricing coordination and first receiving responses at Flash rates yields about **0.7%–1.4%** and **5.3%–7.8%**, respectively. Benefits depend on the model and task; no single percentage can be promised for every project.
 
-These samples support a dedicated two-conversation optimization for Codex while CC and DSH retain their native paths and continue checking duplicate notifications, avoidable wakeups, returned content and cache behavior. Native completion notifications establish integration capabilities. Adding an independent coordinator still requires evidence covering its additional costs and delivery quality.
+These samples describe historical usage under the workflows measured. They do not establish a requirement for two persistent Codex conversations: new work uses one user-confirmed, work-bound Economy root, with a bounded Main child only for a genuine technical decision. CC and DSH retain their native paths and continue checking duplicate notifications, avoidable wakeups, returned content and cache behavior. Native completion notifications establish integration capabilities.
 
 ### Meter waiting separately from model calls after waiting
 
