@@ -6,14 +6,14 @@ Le Graal exauce les vœux ; Mana Orchestrate fait couler le mana au bon endroit,
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Français**
 
-![release](https://img.shields.io/badge/release-5.9.2-blue?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey?style=flat-square) ![skill](https://img.shields.io/badge/skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Kiro%20%C2%B7%20Antigravity%20%C2%B7%20DeepSeek%20Harness-informational?style=flat-square) ![engine](https://img.shields.io/badge/engine-Einzbern-9cf?style=flat-square)
+![release](https://img.shields.io/badge/release-5.9.3-blue?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey?style=flat-square) ![skill](https://img.shields.io/badge/skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Kiro%20%C2%B7%20Antigravity%20%C2%B7%20DeepSeek%20Harness-informational?style=flat-square) ![engine](https://img.shields.io/badge/engine-Einzbern-9cf?style=flat-square)
 
 [Il fait trois choses](#il-fait-trois-choses) · [Installation](#installation) · [Une fois en place](#une-fois-en-place) · [Comment nous réduisons votre consommation](#comment-nous-réduisons-votre-consommation) · [Version](#version) · [Ce qu'il contient](#ce-quil-contient)
 
 </div>
 
 > [!TIP]
-> Épinglez la release `v5.9.2` ci-dessous (ou suivez la branche par défaut avec `npx skills add tpmoonchefryan/mana-orchestrate`), puis dites à votre hôte « installe Einzbern » dans le projet.
+> Épinglez la release `v5.9.3` ci-dessous (ou suivez la branche par défaut avec `npx skills add tpmoonchefryan/mana-orchestrate`), puis dites à votre hôte « installe Einzbern » dans le projet.
 
 ---
 
@@ -29,10 +29,10 @@ C'est le skill qui amène Einzbern dans Claude Code, Codex, Kiro, Antigravity et
 
 ## Installation
 
-Installation recommandée épinglée au tag `v5.9.2` :
+Installation recommandée épinglée au tag `v5.9.3` :
 
 ```sh
-git clone --branch v5.9.2 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
+git clone --branch v5.9.3 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
 npx skills add ./mana-orchestrate
 ```
 
@@ -75,7 +75,7 @@ Quand vous lancez la lecture de Storybook dans Atelier, le navigateur demande le
    node $launcher commands
    ```
 
-   Un code de sortie `0` avec `ENGINE_LIST_READY` (`current.version` = `5.9.2`) et `CLI_CATALOG_READY` confirme que le moteur est installé sur l'appareil.
+   Un code de sortie `0` avec `ENGINE_LIST_READY` (`current.version` = `5.9.3`) et `CLI_CATALOG_READY` confirme que le moteur est installé sur l'appareil.
 
 2. **Hôte prêt (diagnostic projet et observation spécifique à l'hôte) :** Après l'installation ou la restauration du projet, exécutez `node "$EINZBERN_LAUNCHER" doctor --project .` (PowerShell : `node $launcher doctor --project .`). Pour la délégation native Codex, fournissez séparément une observation fraîche (moins de 5 minutes) `--codex-admission codex-admission.json` issue de l'App Server propriétaire et exigez `ok=true` et `hooks-present.detail.codexGuard.ready=true` ; une observation absente ou périmée signifie que l'hôte Codex n'est pas prêt, pas que l'installation du moteur a échoué.
 
@@ -199,7 +199,7 @@ Le niveau économique compte encore **567 réponses mesurées après expiration 
 
 ## Version
 
-Même numéro de version qu'Einzbern, même release. Actuellement 5.9.2. Ce README et la table de navigation de SKILL.md sont générés à la release d'Einzbern ; dans ce dépôt, les documents ne sont pas modifiés à la main.
+Même numéro de version qu'Einzbern, même release. Actuellement 5.9.3. Ce README et la table de navigation de SKILL.md sont générés à la release d'Einzbern ; dans ce dépôt, les documents ne sont pas modifiés à la main.
 
 ## Ce qu'il contient
 
