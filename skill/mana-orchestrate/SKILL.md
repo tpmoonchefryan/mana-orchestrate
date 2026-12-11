@@ -5,7 +5,7 @@ description: "The Grail grants wishes; Mana Orchestrate makes the mana flow to t
 
 # Mana Orchestrate
 
-Navigation for Einzbern 5.9.4: generated.
+Navigation for Einzbern 5.9.5: generated.
 
 Execution protocol: tcrn.host-execution-request.v1.
 
