@@ -6,14 +6,14 @@
 
 [简体中文](README.md) · [English](README.en.md) · **日本語** · [한국어](README.ko.md) · [Français](README.fr.md)
 
-![release](https://img.shields.io/badge/release-5.9.4-blue?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey?style=flat-square) ![skill](https://img.shields.io/badge/skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Kiro%20%C2%B7%20Antigravity%20%C2%B7%20OpenCode%20%C2%B7%20DeepSeek%20Harness-informational?style=flat-square) ![engine](https://img.shields.io/badge/engine-Einzbern-9cf?style=flat-square)
+![release](https://img.shields.io/badge/release-5.9.5-blue?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey?style=flat-square) ![skill](https://img.shields.io/badge/skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Kiro%20%C2%B7%20Antigravity%20%C2%B7%20OpenCode%20%C2%B7%20DeepSeek%20Harness-informational?style=flat-square) ![engine](https://img.shields.io/badge/engine-Einzbern-9cf?style=flat-square)
 
 [やることは三つ](#やることは三つ) · [インストール](#インストール) · [入れたあと](#入れたあと) · [利用量を抑える仕組み](#利用量を抑える仕組み) · [バージョン](#バージョン) · [中身](#中身)
 
 </div>
 
 > [!TIP]
-> 下の `v5.9.4` 固定タグ入口を使うか、`npx skills add tpmoonchefryan/mana-orchestrate` で既定ブランチを追跡したあと、プロジェクトでホストに「Einzbern をインストールして」と言う。
+> 下の `v5.9.5` 固定タグ入口を使うか、`npx skills add tpmoonchefryan/mana-orchestrate` で既定ブランチを追跡したあと、プロジェクトでホストに「Einzbern をインストールして」と言う。
 
 ---
 
@@ -29,10 +29,10 @@ Einzbern（アインツベルン）を Claude Code、Codex、Kiro、Antigravity�
 
 ## インストール
 
-リリースタグ `v5.9.4` に固定する推奨インストール：
+リリースタグ `v5.9.5` に固定する推奨インストール：
 
 ```sh
-git clone --branch v5.9.4 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
+git clone --branch v5.9.5 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
 npx skills add ./mana-orchestrate
 ```
 
@@ -75,7 +75,7 @@ Atelier で Storybook の読み込みを実行すると、ブラウザーは設�
    node $launcher commands
    ```
 
-   両方とも終了コード `0` で `ENGINE_LIST_READY`（`current.version` が `5.9.4`）と `CLI_CATALOG_READY` を返せば、デバイスへのエンジン導入は成功している。
+   両方とも終了コード `0` で `ENGINE_LIST_READY`（`current.version` が `5.9.5`）と `CLI_CATALOG_READY` を返せば、デバイスへのエンジン導入は成功している。
 
 2. **ホスト準備完了（プロジェクト診断とホスト固有の観測）：** プロジェクトのセットアップまたは復元後に `node "$EINZBERN_LAUNCHER" doctor --project .`（PowerShell は `node $launcher doctor --project .`）を実行する。Codex のネイティブ派遣には、さらに 5 分以内に所属 App Server から取得した `--codex-admission codex-admission.json` を渡し、`ok=true` と `hooks-present.detail.codexGuard.ready=true` を確認する。観測が欠落または失効している場合はエンジン導入失敗ではなく Codex ホスト未準備として扱う。
 
@@ -200,7 +200,7 @@ CC の四対話では、それぞれ約 **2.9%、3.0%、2.4%、11.1%** で、3.8
 
 ## バージョン
 
-Einzbern と同じバージョン番号、同じリリース。現在は 5.9.4。この README と SKILL.md のナビゲーション表は Einzbern のリリース時に生成される。このリポジトリでは文書を手で編集しない。
+Einzbern と同じバージョン番号、同じリリース。現在は 5.9.5。この README と SKILL.md のナビゲーション表は Einzbern のリリース時に生成される。このリポジトリでは文書を手で編集しない。
 
 ## 中身
 

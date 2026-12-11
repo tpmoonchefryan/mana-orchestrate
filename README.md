@@ -6,14 +6,14 @@
 
 **简体中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md)
 
-![release](https://img.shields.io/badge/release-5.9.4-blue?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey?style=flat-square) ![skill](https://img.shields.io/badge/skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Kiro%20%C2%B7%20Antigravity%20%C2%B7%20OpenCode%20%C2%B7%20DeepSeek%20Harness-informational?style=flat-square) ![engine](https://img.shields.io/badge/engine-Einzbern-9cf?style=flat-square)
+![release](https://img.shields.io/badge/release-5.9.5-blue?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey?style=flat-square) ![skill](https://img.shields.io/badge/skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Kiro%20%C2%B7%20Antigravity%20%C2%B7%20OpenCode%20%C2%B7%20DeepSeek%20Harness-informational?style=flat-square) ![engine](https://img.shields.io/badge/engine-Einzbern-9cf?style=flat-square)
 
 [它做三件事](#它做三件事) · [安装](#安装) · [装好之后](#装好之后) · [我们如何节省你的用量](#我们如何节省你的用量) · [版本](#版本) · [里面有什么](#里面有什么)
 
 </div>
 
 > [!TIP]
-> 固定版本安装见下方 `v5.9.4` 入口，或用 `npx skills add tpmoonchefryan/mana-orchestrate` 跟踪默认分支，然后在项目里对宿主说「安装 Einzbern」。
+> 固定版本安装见下方 `v5.9.5` 入口，或用 `npx skills add tpmoonchefryan/mana-orchestrate` 跟踪默认分支，然后在项目里对宿主说「安装 Einzbern」。
 
 ---
 
@@ -29,10 +29,10 @@
 
 ## 安装
 
-推荐固定到当前发布 tag `v5.9.4`（经过验证的固定版本入口）：
+推荐固定到当前发布 tag `v5.9.5`（经过验证的固定版本入口）：
 
 ```sh
-git clone --branch v5.9.4 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
+git clone --branch v5.9.5 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
 npx skills add ./mana-orchestrate
 ```
 
@@ -75,7 +75,7 @@ npx skills add tpmoonchefryan/mana-orchestrate
    node $launcher commands
    ```
 
-   两条命令均退出 `0`，返回 `ENGINE_LIST_READY`（`current.version` 为 `5.9.4`）和 `CLI_CATALOG_READY`，即表示设备端引擎安装成功。
+   两条命令均退出 `0`，返回 `ENGINE_LIST_READY`（`current.version` 为 `5.9.5`）和 `CLI_CATALOG_READY`，即表示设备端引擎安装成功。
 
 2. **宿主就绪（项目配置与宿主专项观测）：** 完成项目安装或恢复后，运行 `node "$EINZBERN_LAUNCHER" doctor --project .`（PowerShell 用 `node $launcher doctor --project .`）。Codex 原生派工还需另行提供 5 分钟内由所属 App Server 生成的 `--codex-admission codex-admission.json` 观测文件，并核对 `ok=true` 与 `hooks-present.detail.codexGuard.ready=true`；观测缺失或失效时应视为 Codex 宿主未就绪，而不是引擎安装失败。
 
@@ -200,7 +200,7 @@ CC 的四个会话分别约为 **2.9%、3.0%、2.4%、11.1%**，3.8% 是加权�
 
 ## 版本
 
-与 Einzbern 同一版本号，同一次发布。当前 5.9.4。本 README 与 SKILL.md 里的导航表都由 Einzbern 发布时生成，这个仓库里不手改文档。
+与 Einzbern 同一版本号，同一次发布。当前 5.9.5。本 README 与 SKILL.md 里的导航表都由 Einzbern 发布时生成，这个仓库里不手改文档。
 
 ## 里面有什么
 
