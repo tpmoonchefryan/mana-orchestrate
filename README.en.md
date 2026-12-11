@@ -6,18 +6,18 @@ The Grail grants wishes; Mana Orchestrate makes the mana flow to the right place
 
 [简体中文](README.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md)
 
-![release](https://img.shields.io/badge/release-5.9.3-blue?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey?style=flat-square) ![skill](https://img.shields.io/badge/skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Kiro%20%C2%B7%20Antigravity%20%C2%B7%20DeepSeek%20Harness-informational?style=flat-square) ![engine](https://img.shields.io/badge/engine-Einzbern-9cf?style=flat-square)
+![release](https://img.shields.io/badge/release-5.9.4-blue?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey?style=flat-square) ![skill](https://img.shields.io/badge/skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Kiro%20%C2%B7%20Antigravity%20%C2%B7%20OpenCode%20%C2%B7%20DeepSeek%20Harness-informational?style=flat-square) ![engine](https://img.shields.io/badge/engine-Einzbern-9cf?style=flat-square)
 
 [It does three things](#it-does-three-things) · [Install](#install) · [Once it is in](#once-it-is-in) · [How we reduce your usage](#how-we-reduce-your-usage) · [Version](#version) · [What is inside](#what-is-inside)
 
 </div>
 
 > [!TIP]
-> Pin to release `v5.9.3` below (or track the default branch with `npx skills add tpmoonchefryan/mana-orchestrate`), then tell your host "install Einzbern" inside the project.
+> Pin to release `v5.9.4` below (or track the default branch with `npx skills add tpmoonchefryan/mana-orchestrate`), then tell your host "install Einzbern" inside the project.
 
 ---
 
-It is the skill that brings Einzbern into Claude Code, Codex, Kiro, Antigravity and DeepSeek Harness. Einzbern is project memory for these hosts: work items, knowledge, and minutes appear in front of the model before the prompt that needs them. Mana is the memory in circulation; orchestrate is directing when it flows where. This skill tells the model when to call which engine feature, and it carries the install wizard.
+It is the skill that brings Einzbern into Claude Code, Codex, Kiro, Antigravity, OpenCode and DeepSeek Harness. Einzbern is project memory for these hosts: work items, knowledge, and minutes appear in front of the model before the prompt that needs them. Mana is the memory in circulation; orchestrate is directing when it flows where. This skill tells the model when to call which engine feature, and it carries the install wizard.
 
 ## It does three things
 
@@ -29,10 +29,10 @@ It is the skill that brings Einzbern into Claude Code, Codex, Kiro, Antigravity 
 
 ## Install
 
-Recommended pinned install for release tag `v5.9.3`:
+Recommended pinned install for release tag `v5.9.4`:
 
 ```sh
-git clone --branch v5.9.3 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
+git clone --branch v5.9.4 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
 npx skills add ./mana-orchestrate
 ```
 
@@ -75,7 +75,7 @@ When you choose to read Storybook in Atelier, your browser requests Storybook me
    node $launcher commands
    ```
 
-   Both commands exiting `0` with `ENGINE_LIST_READY` (`current.version` = `5.9.3`) and `CLI_CATALOG_READY` confirms the device engine installed.
+   Both commands exiting `0` with `ENGINE_LIST_READY` (`current.version` = `5.9.4`) and `CLI_CATALOG_READY` confirms the device engine installed.
 
 2. **Host ready (project doctor and host-specific observation):** After project setup or restore, run `node "$EINZBERN_LAUNCHER" doctor --project .` (PowerShell: `node $launcher doctor --project .`). For Codex native peer dispatch, separately supply a fresh (within 5 minutes) `--codex-admission codex-admission.json` observation from the owning App Server and require `ok=true` and `hooks-present.detail.codexGuard.ready=true`; a missing or stale observation means the Codex host is not ready, not that the engine install failed.
 
@@ -90,6 +90,7 @@ Discovering a host directory and writing config files does **not** prove that na
 | **DeepSeek Harness** | `~/.agents/skills` copy; pre-prompt recall runs via the `dsh-mana-orchestrate` plugin inside DSH (`setup` does not edit DSH profiles). | `doctor` inspects profiles read-only; plugin installation and launcher path are configured in DSH. |
 | **Kiro (CLI / IDE)** | Selected only when an existing global or project Kiro config directory is present; `setup` manages standalone Hooks and Skill copy without installing Kiro. | Config or CLI presence does not prove an IDE hook ran or CLI dispatch is ready. |
 | **Antigravity** | Selected only when an existing Antigravity config directory or project `.agents/hooks.json` is present; `setup` manages the `"einzbern"` hook group and global Skill copy without installing Antigravity. | Writing the hook group does not prove native hook execution or swarm dispatch readiness. |
+| **OpenCode** | Selected only when `${XDG_CONFIG_HOME:-$HOME/.config}/opencode` already exists; `setup` manages the zero-dependency local bridge plugin `plugins/einzbern/index.js` (leaving `opencode.json(c)` untouched) and `agents/einzbern-*.md` subagent profiles, reusing the `~/.agents/skills` copy without installing OpenCode. | Writing the local plugin and profiles does not prove live plugin execution or that a subagent used the profile's model. |
 
 ## Once it is in
 
@@ -199,7 +200,7 @@ The economy layer still had **567 metered responses after wait timeouts**, proce
 
 ## Version
 
-Same version number as Einzbern, same release. Currently 5.9.3. This README and the navigation table in SKILL.md are generated when Einzbern is released; documents in this repository are not edited by hand.
+Same version number as Einzbern, same release. Currently 5.9.4. This README and the navigation table in SKILL.md are generated when Einzbern is released; documents in this repository are not edited by hand.
 
 ## What is inside
 
