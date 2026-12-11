@@ -6,18 +6,18 @@
 
 **简体中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md)
 
-![release](https://img.shields.io/badge/release-5.9.3-blue?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey?style=flat-square) ![skill](https://img.shields.io/badge/skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Kiro%20%C2%B7%20Antigravity%20%C2%B7%20DeepSeek%20Harness-informational?style=flat-square) ![engine](https://img.shields.io/badge/engine-Einzbern-9cf?style=flat-square)
+![release](https://img.shields.io/badge/release-5.9.4-blue?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey?style=flat-square) ![skill](https://img.shields.io/badge/skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Kiro%20%C2%B7%20Antigravity%20%C2%B7%20OpenCode%20%C2%B7%20DeepSeek%20Harness-informational?style=flat-square) ![engine](https://img.shields.io/badge/engine-Einzbern-9cf?style=flat-square)
 
 [它做三件事](#它做三件事) · [安装](#安装) · [装好之后](#装好之后) · [我们如何节省你的用量](#我们如何节省你的用量) · [版本](#版本) · [里面有什么](#里面有什么)
 
 </div>
 
 > [!TIP]
-> 固定版本安装见下方 `v5.9.3` 入口，或用 `npx skills add tpmoonchefryan/mana-orchestrate` 跟踪默认分支，然后在项目里对宿主说「安装 Einzbern」。
+> 固定版本安装见下方 `v5.9.4` 入口，或用 `npx skills add tpmoonchefryan/mana-orchestrate` 跟踪默认分支，然后在项目里对宿主说「安装 Einzbern」。
 
 ---
 
-它是把 Einzbern 接进 Claude Code、Codex、Kiro、Antigravity 与 DeepSeek Harness 的 skill。Einzbern 是给这些宿主的项目记忆：工单、知识、纪要，在需要的那条 prompt 前出现在模型面前。Mana 是在其中流转的记忆，Orchestrate 是指挥它何时流向哪里。这个 skill 告诉模型什么时候该调引擎的哪个功能，并带着安装向导。
+它是把 Einzbern 接进 Claude Code、Codex、Kiro、Antigravity、OpenCode 与 DeepSeek Harness 的 skill。Einzbern 是给这些宿主的项目记忆：工单、知识、纪要，在需要的那条 prompt 前出现在模型面前。Mana 是在其中流转的记忆，Orchestrate 是指挥它何时流向哪里。这个 skill 告诉模型什么时候该调引擎的哪个功能，并带着安装向导。
 
 ## 它做三件事
 
@@ -29,10 +29,10 @@
 
 ## 安装
 
-推荐固定到当前发布 tag `v5.9.3`（经过验证的固定版本入口）：
+推荐固定到当前发布 tag `v5.9.4`（经过验证的固定版本入口）：
 
 ```sh
-git clone --branch v5.9.3 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
+git clone --branch v5.9.4 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
 npx skills add ./mana-orchestrate
 ```
 
@@ -75,7 +75,7 @@ npx skills add tpmoonchefryan/mana-orchestrate
    node $launcher commands
    ```
 
-   两条命令均退出 `0`，返回 `ENGINE_LIST_READY`（`current.version` 为 `5.9.3`）和 `CLI_CATALOG_READY`，即表示设备端引擎安装成功。
+   两条命令均退出 `0`，返回 `ENGINE_LIST_READY`（`current.version` 为 `5.9.4`）和 `CLI_CATALOG_READY`，即表示设备端引擎安装成功。
 
 2. **宿主就绪（项目配置与宿主专项观测）：** 完成项目安装或恢复后，运行 `node "$EINZBERN_LAUNCHER" doctor --project .`（PowerShell 用 `node $launcher doctor --project .`）。Codex 原生派工还需另行提供 5 分钟内由所属 App Server 生成的 `--codex-admission codex-admission.json` 观测文件，并核对 `ok=true` 与 `hooks-present.detail.codexGuard.ready=true`；观测缺失或失效时应视为 Codex 宿主未就绪，而不是引擎安装失败。
 
@@ -90,6 +90,7 @@ npx skills add tpmoonchefryan/mana-orchestrate
 | **DeepSeek Harness** | `~/.agents/skills` 副本；每条 prompt 前召回由 DSH 内的 `dsh-mana-orchestrate` 插件承担，`setup` 不改写 DSH 配置。 | `doctor` 仅只读报告各 profile 插件状态与启动器路径，需在 DSH 内完成插件安装与指向。 |
 | **Kiro（CLI / IDE）** | 仅在检测到已有全局或项目 Kiro 配置目录时，由 `setup` 管理独立 Hooks 文件与 Skill 副本；不安装 Kiro。 | 发现配置或 CLI 存在，不代表 IDE Hook 已运行或 CLI 会话已就绪。 |
 | **Antigravity** | 仅在检测到已有 Antigravity 配置目录或项目 `.agents/hooks.json` 时，由 `setup` 管理 `"einzbern"` 钩子组与全局 Skill 副本；不安装 Antigravity。 | 写入钩子组不代表原生 hook 已执行或蜂群派工已就绪。 |
+| **OpenCode** | 仅在检测到已有 `${XDG_CONFIG_HOME:-$HOME/.config}/opencode` 配置目录时，由 `setup` 管理零依赖本地桥接插件 `plugins/einzbern/index.js`（不改写 `opencode.json(c)`）与受管子代理档案 `agents/einzbern-*.md`，并复用 `~/.agents/skills` 副本；不安装 OpenCode。 | 写入本地插件与子代理档案不代表真实会话已触发插件或子代理使用了档案所列模型。 |
 
 ## 装好之后
 
@@ -199,7 +200,7 @@ CC 的四个会话分别约为 **2.9%、3.0%、2.4%、11.1%**，3.8% 是加权�
 
 ## 版本
 
-与 Einzbern 同一版本号，同一次发布。当前 5.9.3。本 README 与 SKILL.md 里的导航表都由 Einzbern 发布时生成，这个仓库里不手改文档。
+与 Einzbern 同一版本号，同一次发布。当前 5.9.4。本 README 与 SKILL.md 里的导航表都由 Einzbern 发布时生成，这个仓库里不手改文档。
 
 ## 里面有什么
 
