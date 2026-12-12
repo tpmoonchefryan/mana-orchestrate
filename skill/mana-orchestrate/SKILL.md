@@ -13,19 +13,17 @@ Execution protocol: tcrn.host-execution-request.v1.
 
 Root: `EINZBERN_HOME` or `~/.einzbern`. Flags: `e <verb> --help`; --at UTC. Read engine bundle `specs/` beside `scripts/`, not this Skill.
 
-Local writes queue together, not cross-device exclusion. Remote submission: serial handoff.
-
 | Moment | Verb | What to do |
 | --- | --- | --- |
-| Starting work | `recall`, `recall-read`, `rule-list` | `recall --view candidates --query "<task>" --at <UTC>`. Rephrase if useful. `recall-read --refs` is optional. Reuse sufficient current context. Refresh changed or missing evidence. See `specs/work-practices-v1.md`. |
-| Reuse or draft | `work-list`, `work-draft` | Read the live INIT and its work tree. Keep development repairs in that INIT and reuse existing work. Keep inherited constraints and one acceptance record. Types/stages: `specs/work-content-v1.md`. |
-| Full text | `work-show`, `work-content-context`, `minutes-show`, `work-project-context`, `execution-prepare`, `execution-record`, `execution-evidence` | each target's `handoff` for dispatch/gates (`EINZBERN_PROJECT_CONTEXT`); Unresolved targets block dependent work. `--execution-request`: `dispatchAdmitted=true`, selected runner/model/effort. Keep that selection, raw stdout/stderr/exit code; `execution-evidence --from-file <json>`. Evidence validation grants no execution permission. `specs/context-v1.md`, `specs/dispatch-admission-evidence-v1.md`. |
-| Host guidance | `guide`, `user-switch`, `execution-policy-resolve`, `execution-host-prepare`, `execution-host-record`, `execution-host-evidence` | Use `guide --host <host> --action <memory/execute/finish/install/doctor>` for current instructions. Check `user-switch --action status`. On a disabled receipt follow only its applicable instructions and continue the task without further business calls. Use enable or disable only on request. |
-| Shared submit | `shared-submit-plan`, `shared-submit-evidence`, `shared-submit-advisory-read`, `shared-submit-advisory-write` | Complete baseline; one complete pre-submit refresh + engine reapply; serial handoff. segments before manifest; verify remote bytes; complete destination replay; observe release. Advisory is not a lock; absence/age grants nothing. Query unknown publication before retry. `specs/shared-submit-v1.md`. |
-| Done | `work-transition`, `work-annotate` | Actor/readback. Pending != complete. Compare original source, behavior and assertions; structure is not semantic acceptance. Local consumption separately, unavailable remains unverified. specs/batch-execution-v1.md. |
-| Decision | `minutes-record` | As soon as you judge, record D1–Dn; end with `已记 <minutes key> Dn` (`Recorded <minutes key> Dn`); --supersedes/--withdraws/--coexists. |
-| Lesson | `knowledge-create`, `knowledge-capture` | Capture at most five new sourced lessons; read back. Stable IDs, repository-relative evidence paths. No progress in AGENTS. |
-| Config / UI | `settings-catalog`, `variable-list` | AGENTS: principles only. Scoped config; optional `design.authority`: specs/configuration-contract-v1.md. |
+| Starting work | `recall`, `recall-read`, `rule-list` | `recall --view candidates --query "<task>" --at <UTC>` and `recall-read --refs <refs>`. Guide action `memory`. See `specs/work-practices-v1.md`. |
+| Reuse or draft | `work-list`, `work-draft` | Find existing work or draft an item. Guide action `work`. See `specs/work-content-v1.md`. |
+| Full text | `work-show`, `work-content-context`, `minutes-show`, `work-project-context`, `execution-prepare`, `execution-record`, `execution-evidence` | Read a record or target handoff. Guide action `handoff`. See `specs/context-v1.md` and `specs/dispatch-admission-evidence-v1.md`. |
+| Host guidance | `guide`, `user-switch`, `execution-policy-resolve`, `execution-host-prepare`, `execution-host-record`, `execution-host-evidence` | `guide --host <host> --action execute` returns current instructions. `user-switch --action status` lists choices. Use `enable` or `disable` for the user switch. Follow the returned receipt. |
+| Shared submit | `shared-submit-plan`, `shared-submit-evidence`, `shared-submit-advisory-read`, `shared-submit-advisory-write` | Plan and verify shared submission. Guide action `submit`. |
+| Done | `work-transition`, `work-annotate` | Update work and read back its status. Guide action `finish`. See `specs/batch-execution-v1.md`. |
+| Decision | `minutes-record` | Record or supersede decisions. Guide action `decision`. |
+| Lesson | `knowledge-create`, `knowledge-capture` | Create or capture knowledge cards. Guide action `lesson`. |
+| Config / UI | `settings-catalog`, `variable-list` | Read settings and project variables. Guide action `config`. |
 
 Coding: `specs/coding-style-v1.md`.
 
@@ -33,7 +31,7 @@ Coding: `specs/coding-style-v1.md`.
 
 ## Core commands
 
-work-list --full true shows content. work-create/work-batch write. `minutes-record --decisions-file <json>` accepts {text,title,tags} entries or strings. Check verifiedReadback/localCommitted, delivery.
+work-list --full true shows content. work-create/work-batch write. `minutes-record --decisions-file <json>` accepts {text,title,tags} entries or strings.
 
 ```sh
 e() { node "${EINZBERN_HOME:-$HOME/.einzbern}/engine/einzbern.mjs" "$@"; }
@@ -52,7 +50,7 @@ e minutes-record --workspace="$w" --project-id="$p" --title check --summary done
 
 1. `npx skills add tpmoonchefryan/mana-orchestrate`.
 2. Say "install Einzbern"; see install.md.
-3. Installation, policy changes, restoration and publication need their own approvals.
+3. Run `guide --host <host> --action install` or use action `doctor` for diagnostics.
 
 ## Install-type tasks
 
