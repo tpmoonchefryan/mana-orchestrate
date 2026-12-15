@@ -27,6 +27,8 @@ Root: `EINZBERN_HOME` or `~/.einzbern`. Flags: `e <verb> --help`; --at UTC. Read
 
 Coding: `specs/coding-style-v1.md`.
 
+For local edits, use the actual directory and authorized writable roots in `sourceScope`. Git, a remote and a build target are optional. Resolve each Cross Project target separately.
+
 `e engine-list`: `current.version`.
 
 ## Core commands
