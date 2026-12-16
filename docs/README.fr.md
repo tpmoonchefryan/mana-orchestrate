@@ -193,12 +193,12 @@ npx skills add tpmoonchefryan/mana-orchestrate
 ```
 
 <details>
-<summary>Installer la version v5.10.1 ou utiliser une archive locale du moteur</summary>
+<summary>Installer la version v5.11.0 ou utiliser une archive locale du moteur</summary>
 
 La commande ci-dessus suit la branche par défaut. Pour fixer la version, lancez les commandes suivantes dans un dossier vide hors du projet et choisissez une installation globale. Pour un seul projet, exécutez la seconde commande dans celui-ci avec le chemin réel du clone.
 
 ```sh
-git clone --branch v5.10.1 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
+git clone --branch v5.11.0 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
 npx skills add ./mana-orchestrate
 ```
 
@@ -260,7 +260,7 @@ node $launcher user-switch --action status
 node $launcher doctor --project .
 ```
 
-Les deux premières commandes Node doivent renvoyer `ENGINE_LIST_READY` et `CLI_CATALOG_READY`. Pour une installation à version fixe, vérifiez que `current.version` vaut `5.10.1`. `doctor` examine l’enregistrement local, les copies de la compétence et la connexion. En cas d’échec, donnez à l’assistant le nom du contrôle et le code du motif.
+Les deux premières commandes Node doivent renvoyer `ENGINE_LIST_READY` et `CLI_CATALOG_READY`. Pour une installation à version fixe, vérifiez que `current.version` vaut `5.11.0`. `doctor` examine l’enregistrement local, les copies de la compétence et la connexion. En cas d’échec, donnez à l’assistant le nom du contrôle et le code du motif.
 
 Pour vérifier la délégation native de Codex, utilisez `--codex-admission` avec `doctor` uniquement si vous disposez d’une trace d’autorisation réelle du client actuel. Sans cette trace, la délégation reste à vérifier.
 

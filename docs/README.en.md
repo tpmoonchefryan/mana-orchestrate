@@ -193,12 +193,12 @@ npx skills add tpmoonchefryan/mana-orchestrate
 ```
 
 <details>
-<summary>Pin v5.10.1 or use a local engine package</summary>
+<summary>Pin v5.11.0 or use a local engine package</summary>
 
 The command above follows the default branch. To pin a version, run the following in an empty directory outside the project and choose global installation. For one project only, run the second command from that project and substitute the path to your clone.
 
 ```sh
-git clone --branch v5.10.1 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
+git clone --branch v5.11.0 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
 npx skills add ./mana-orchestrate
 ```
 
@@ -260,7 +260,7 @@ node $launcher user-switch --action status
 node $launcher doctor --project .
 ```
 
-The first two Node commands should return `ENGINE_LIST_READY` and `CLI_CATALOG_READY`. For a pinned install, check that `current.version` is `5.10.1`. `doctor` checks local registration, skill copies and client configuration. If a check fails, give the assistant its name and reason code.
+The first two Node commands should return `ENGINE_LIST_READY` and `CLI_CATALOG_READY`. For a pinned install, check that `current.version` is `5.11.0`. `doctor` checks local registration, skill copies and client configuration. If a check fails, give the assistant its name and reason code.
 
 To verify native Codex delegation, pass `--codex-admission` to `doctor` only with a real admission record from the current client. Without one, delegation remains unverified.
 
