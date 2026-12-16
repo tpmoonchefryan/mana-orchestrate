@@ -25,6 +25,14 @@ Root: `EINZBERN_HOME` or `~/.einzbern`. Flags: `e <verb> --help`; --at UTC. Read
 | Lesson | `knowledge-create`, `knowledge-capture` | Create or capture knowledge cards. Guide action `lesson`. |
 | Config / UI | `settings-catalog`, `variable-list` | Read settings and project variables. Guide action `config`. |
 
+For a known governance source and a distinct target in the same library (specs/context-v1.md), check `governanceContext` even without local hits.
+`e recall --workspace W --at UTC --view candidates --project-id TARGET --governance-project-id SOURCE --query Q`
+
+Verify each decision one at a time against the confirmed current library head, including `scope-review` references (target only, no search match required). `GOVERNANCE_INCOMPLETE` means hold the affected action pending full review.
+`e recall-read --workspace W --at UTC --target-project-id TARGET --governance-project-id SOURCE --head-event-hash HASH --refs minutes:ID#D2`
+
+Check exceptions with the original restriction. Without verified `GOVERNANCE_READY`, hold only the affected action. Declare `targetProjects` per applicable decision in `--decisions-file` (specs/minutes-v1.md). Neither targeting nor lifting a restriction grants permission.
+
 Coding: `specs/coding-style-v1.md`.
 
 For local edits, use the actual directory and authorized writable roots in `sourceScope`. Git, a remote and a build target are optional. Resolve each Cross Project target separately.
