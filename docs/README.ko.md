@@ -193,12 +193,12 @@ npx skills add tpmoonchefryan/mana-orchestrate
 ```
 
 <details>
-<summary>v5.10.0 고정 설치 또는 로컬 엔진 패키지 사용</summary>
+<summary>v5.10.1 고정 설치 또는 로컬 엔진 패키지 사용</summary>
 
 위 명령은 기본 브랜치를 따릅니다. 버전을 고정하려면 프로젝트 밖의 빈 폴더에서 아래 명령을 실행하고 전역 설치를 선택하세요. 특정 프로젝트에만 설치하려면 그 프로젝트에서 두 번째 명령을 실행하고 경로를 실제 복제 위치로 바꾸세요.
 
 ```sh
-git clone --branch v5.10.0 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
+git clone --branch v5.10.1 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
 npx skills add ./mana-orchestrate
 ```
 
@@ -260,7 +260,7 @@ node $launcher user-switch --action status
 node $launcher doctor --project .
 ```
 
-처음 두 Node 명령은 각각 `ENGINE_LIST_READY`와 `CLI_CATALOG_READY`를 반환해야 합니다. 버전을 고정했다면 `current.version`이 `5.10.0` 인지 확인하세요. `doctor` 는 로컬 등록, 스킬 사본, 연결 설정을 점검합니다. 실패하면 검사 이름과 사유 코드를 어시스턴트에게 전달하세요.
+처음 두 Node 명령은 각각 `ENGINE_LIST_READY`와 `CLI_CATALOG_READY`를 반환해야 합니다. 버전을 고정했다면 `current.version`이 `5.10.1` 인지 확인하세요. `doctor` 는 로컬 등록, 스킬 사본, 연결 설정을 점검합니다. 실패하면 검사 이름과 사유 코드를 어시스턴트에게 전달하세요.
 
 Codex 네이티브 위임은 현재 클라이언트의 실제 허용 기록이 있을 때만 `doctor`에 `--codex-admission`을 전달해 검증하세요. 기록이 없으면 위임 가능 여부는 미확인 상태입니다.
 
