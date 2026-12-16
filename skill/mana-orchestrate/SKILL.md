@@ -57,3 +57,5 @@ e minutes-record --workspace="$w" --project-id="$p" --title check --summary done
 ## Install-type tasks
 
 `references/` (`install.md`, `restore.md`, `update.md`, `migrate.md`, `uninstall.md`, `doctor.md`); never load them for any other work.
+
+工单实际状态看 status（done 已结案，cancelled 已取消），closureReady 只在 validated 时表示本地结案条件是否满足，不保证写入成功。
