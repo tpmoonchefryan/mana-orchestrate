@@ -193,12 +193,12 @@ npx skills add tpmoonchefryan/mana-orchestrate
 ```
 
 <details>
-<summary>固定安装 v5.10.1，或使用本地引擎包</summary>
+<summary>固定安装 v5.11.0，或使用本地引擎包</summary>
 
 上面的命令跟踪默认分支。要固定版本，在项目外的空目录运行下列命令并选择全局安装。若只给一个项目用，在项目目录执行第二条命令，把路径换成实际克隆位置。
 
 ```sh
-git clone --branch v5.10.1 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
+git clone --branch v5.11.0 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
 npx skills add ./mana-orchestrate
 ```
 
@@ -260,7 +260,7 @@ node $launcher user-switch --action status
 node $launcher doctor --project .
 ```
 
-前两条 Node 命令应分别返回 `ENGINE_LIST_READY` 和 `CLI_CATALOG_READY`。固定安装本页版本时，核对 `current.version` 为 `5.10.1`。`doctor` 检查本机登记、技能副本和接入配置。如果失败，把检查名和原因码交给助手排查。
+前两条 Node 命令应分别返回 `ENGINE_LIST_READY` 和 `CLI_CATALOG_READY`。固定安装本页版本时，核对 `current.version` 为 `5.11.0`。`doctor` 检查本机登记、技能副本和接入配置。如果失败，把检查名和原因码交给助手排查。
 
 验证 Codex 原生派工时，只有拿到当前客户端的实际准入记录，才用 `--codex-admission` 交给 `doctor`。缺少记录时，派工权限仍待确认。
 

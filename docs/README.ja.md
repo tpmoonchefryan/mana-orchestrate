@@ -193,12 +193,12 @@ npx skills add tpmoonchefryan/mana-orchestrate
 ```
 
 <details>
-<summary>v5.10.1 に固定するかローカルのエンジンを使う</summary>
+<summary>v5.11.0 に固定するかローカルのエンジンを使う</summary>
 
 上のコマンドは既定ブランチを使います。バージョンを固定するにはプロジェクト外の空のディレクトリで以下を実行し、グローバルインストールを選びます。対象を一つのプロジェクトに限るなら、2 行目をプロジェクト内で実行し、パスをクローン先に置き換えます。
 
 ```sh
-git clone --branch v5.10.1 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
+git clone --branch v5.11.0 --depth 1 https://github.com/tpmoonchefryan/mana-orchestrate
 npx skills add ./mana-orchestrate
 ```
 
@@ -260,7 +260,7 @@ node $launcher user-switch --action status
 node $launcher doctor --project .
 ```
 
-最初の二つの Node コマンドは順に `ENGINE_LIST_READY`、`CLI_CATALOG_READY` を返します。固定版なら `current.version` が `5.10.1` であることを確認します。`doctor` は端末の登録、スキルのコピー、接続設定を調べます。失敗した場合は項目名と理由コードをアシスタントに伝えてください。
+最初の二つの Node コマンドは順に `ENGINE_LIST_READY`、`CLI_CATALOG_READY` を返します。固定版なら `current.version` が `5.11.0` であることを確認します。`doctor` は端末の登録、スキルのコピー、接続設定を調べます。失敗した場合は項目名と理由コードをアシスタントに伝えてください。
 
 Codex のネイティブ委任は、現在のクライアントの実際の許可記録があるときだけ `doctor` に `--codex-admission` を渡して確認します。記録がない場合は未確認です。
 
