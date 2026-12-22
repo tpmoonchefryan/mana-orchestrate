@@ -1,6 +1,6 @@
 {
   "name": "mana-orchestrate",
-  "version": "5.11.0",
+  "version": "5.11.1",
   "private": true,
   "description": "Mana Orchestrate connects the current host to Einzbern project memory. Recall context for managed coding tasks, read work items and variables, record decisions as minutes, and capture knowledge cards. Use it for .ether, Atelier, installation, restore, update, migration, uninstall and health checks.",
   "license": "Apache-2.0",

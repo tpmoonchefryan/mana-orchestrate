@@ -5,7 +5,7 @@ description: "Mana Orchestrate connects the current host to Einzbern project mem
 
 # Mana Orchestrate
 
-Navigation for Einzbern 5.11.0: generated.
+Navigation for Einzbern 5.11.1: generated.
 
 Execution protocol: tcrn.host-execution-request.v1.
 
